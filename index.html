@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="ko-KR" data-ga-flow="off" data-ga-turn="turn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#141a2e">
+  <title>전기가 흐르는 마을</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23141a2e'/%3E%3Ccircle cx='16' cy='14' r='7' fill='%23ffd166'/%3E%3Crect x='14' y='21' width='4' height='5' fill='%23c87941'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app" data-ga-turn="turn">
+
+    <main id="stage" data-ga-world data-ga-art-stage>
+
+      <section id="town-panel" data-ga-world-surface aria-label="밤빛 마을">
+        <svg id="town" viewBox="0 0 640 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+        <div id="town-fx" aria-hidden="true"></div>
+        <div id="town-end" aria-hidden="true"></div>
+        <div id="mission-card" class="mission-card">
+          <h2 id="mission-title">첫 집의 불</h2>
+          <p id="mission-goal" data-ga-goal>골목길 첫 집의 불을 켜세요.</p>
+          <p class="mission-subtitle" data-ga-copy="subtitle" data-i18n="subtitle">밤빛 마을의 불을 되찾는 전기 회로 퍼즐</p>
+        </div>
+        <div id="speech" class="speech" data-ga-feedback aria-live="polite"></div>
+        <div id="toast" class="toast" role="status" aria-live="polite"></div>
+        <div id="town-cause" class="town-cause" data-ga-cause hidden>해 지기가 다 되어 불이 꺼졌어요</div>
+        <div id="probe-tag" class="probe-tag" hidden></div>
+      </section>
+
+      <section id="board-panel" aria-label="회로 도판">
+        <div class="board-head">
+          <span class="board-label" id="board-label" data-i18n="board.title">회로 도판</span>
+          <div class="board-legend" aria-hidden="true">
+            <span class="legend-copper"></span><span class="legend-rubber"></span>
+          </div>
+        </div>
+        <svg id="board" viewBox="0 0 700 620" preserveAspectRatio="xMidYMid meet" role="group" aria-label="회로 도판"></svg>
+        <div class="board-parts" id="board-parts" aria-hidden="true"></div>
+        <div class="board-note" data-ga-feedback>
+          <span class="note-kicker" id="board-note-title" aria-hidden="true">회로 노트</span>
+          <span class="note-text" id="board-note-sub">단자 두 개를 탭해 전선을 이어요.</span>
+          <span class="board-prompt" id="board-prompt" hidden>시험을 눌러 보세요</span>
+          <span class="board-confirm" id="board-confirm" data-ga-confirmed="select-n0" hidden>단자를 골랐어요</span>
+
+        </div>
+        <div class="board-tools">
+          <div class="material-group" role="group" aria-label="전선 재질">
+            <button type="button" class="tool-btn material" data-ga-action="material-copper" id="mat-copper">
+              <span class="wire-swatch copper" aria-hidden="true"></span><span class="tool-text" data-i18n="tool.copper">구리</span>
+            </button>
+            <button type="button" class="tool-btn material" data-ga-action="material-rubber" id="mat-rubber">
+              <span class="wire-swatch rubber" aria-hidden="true"></span><span class="tool-text" data-i18n="tool.rubber">고무</span>
+            </button>
+          </div>
+          <div class="action-group">
+            <button type="button" class="tool-btn" data-ga-action="undo" id="tool-undo">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7H4V3M4 7c3-3 8-4 12-2 4 2 5 6 3 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="tool-text" data-i18n="tool.undo">되돌리기</span>
+            </button>
+            <button type="button" class="tool-btn" data-ga-action="probe" id="tool-probe">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l4-4 2 2-4 4zM10 14l7-7a2 2 0 0 1 3 3l-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="18" cy="6" r="2" fill="currentColor"/></svg>
+              <span class="tool-text" data-i18n="tool.probe">프로브</span><span class="tool-preview" data-ga-preview><span data-ga-delta="light" data-ga-value="-1">−1</span>☀</span>
+            </button>
+            <button type="button" class="tool-btn primary" data-ga-action="test" id="tool-test">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h4l2-5 3 10 2-5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="tool-text" data-i18n="tool.test">시험</span><span class="tool-preview" data-ga-preview><span data-ga-delta="light" data-ga-value="-1">−1</span>☀</span>
+            </button>
+            <button type="button" class="tool-btn ghost" data-ga-action="wait" id="tool-wait" aria-label="가만히 있기" data-i18n-label="tool.wait">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 8v4l3 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span class="tool-preview" data-ga-preview><span data-ga-delta="light" data-ga-value="-1">−1</span>☀</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <header id="hud" data-ga-hud>
+      <div class="hud-left">
+        <button type="button" class="icon-btn" id="btn-map" aria-label="마을 지도" data-i18n-label="hud.map">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 4v14M15 6v14" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        </button>
+        <h1 class="brand" data-ga-copy="title" data-i18n="title">전기가 흐르는 마을</h1>
+        <div class="level-chip">
+          <span id="hud-district">1구역</span>
+          <span id="hud-block">첫 집의 불</span>
+        </div>
+      </div>
+      <div class="hud-center">
+        <div class="sun-meter" id="sun-meter" role="img" aria-label="해 지기까지 8칸" data-ga-meter="light" data-ga-min="0" data-ga-max="12" data-ga-threshold="0" data-ga-fail="below" data-ga-level="ok"><span class="sun-ico" aria-hidden="true">☀</span></div>
+        <div class="budget-chip" id="budget-chip" aria-label="전선">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="coil"><path d="M4 8c4-6 12 6 16 0M4 16c4-6 12 6 16 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span id="budget-wire">4</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="rubber-ico"><path d="M5 7h14v10H5z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 7v10" stroke="currentColor" stroke-width="2" stroke-dasharray="2 2"/></svg>
+          <span id="budget-rubber">0</span>
+        </div>
+      </div>
+      <div class="hud-right">
+        <div class="stars-mini" id="hud-stars" role="img" aria-label="별 0개"></div>
+        <div class="coin-chip" aria-label="코인">
+          <span class="coin-dot" aria-hidden="true"></span>
+          <span id="hud-coins">0</span>
+        </div>
+        <button type="button" class="icon-btn" id="btn-sound" aria-label="소리 켜기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8c2 2 2 6 0 8M18.5 5.5c3.5 3.5 3.5 9.5 0 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="btn-help" aria-label="도움말" data-i18n-label="hud.help">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9.5 9a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.8-.9 1.4V14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="17.4" r="1" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </header>
+    <footer id="footer">
+      <button type="button" class="hint-btn" id="btn-hint">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10c1 1 1 2 1 3h6c0-1 0-2 1-3a6 6 0 0 0-4-10z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span id="hint-label" data-i18n="tool.hint">힌트</span>
+      </button>
+      <div class="skyline" aria-hidden="true">
+        <span class="wire"></span><span class="bulb" id="footer-bulb"></span><span class="wire"></span>
+      </div>
+      <div class="safety-note" id="safety-note" aria-label="실제 전기는 위험해요. 어른과 함께 다뤄요."><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></div>
+    </footer>
+
+
+  </div>
+
+  <div id="curtain" hidden>
+    <div class="curtain-inner">
+      <div class="curtain-title" id="curtain-title"></div>
+      <div class="curtain-body" id="curtain-body"></div>
+      <button type="button" class="big-btn" id="curtain-btn">계속</button>
+    </div>
+  </div>
+
+  <section id="newspaper" class="overlay" hidden aria-labelledby="np-headline">
+    <div class="paper">
+      <div class="paper-masthead">
+        <span id="np-masthead">밤빛 마을 전기 신문</span>
+        <span id="np-date"></span>
+      </div>
+      <div class="paper-rule"></div>
+      <div class="paper-grid">
+        <div class="paper-main">
+          <h2 id="np-headline"></h2>
+          <p id="np-lead"></p>
+          <div class="paper-sketch" id="np-sketch"></div>
+          <p class="paper-quote" id="np-quote"></p>
+        </div>
+        <aside class="paper-side">
+          <div class="stamp" id="np-stamp"></div>
+          <div class="np-stars" id="np-stars"></div>
+          <div class="np-reward" id="np-reward"></div>
+          <div class="np-badge" id="np-badge"></div>
+          <div class="np-next" id="np-next"></div>
+        </aside>
+      </div>
+      <div class="paper-actions">
+        <button type="button" class="big-btn btn-pulse" id="np-next-btn">다음 블록</button>
+        <button type="button" class="line-btn" id="np-retry-btn">다시 하기</button>
+        <button type="button" class="line-btn" id="np-map-btn">지도</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="lost" class="overlay" hidden aria-labelledby="lost-title">
+    <div class="lost-card">
+      <div class="lost-moon" aria-hidden="true"></div>
+      <h2 id="lost-title">해가 졌어요</h2>
+      <p id="lost-body" data-ga-cause>해 지기가 다 되어 마을이 다시 어두워졌어요. 괜찮아요, 다시 해 보자.</p>
+      <div class="lost-actions">
+        <button type="button" class="big-btn btn-pulse" id="lost-retry">다시 시험</button>
+        <button type="button" class="line-btn" id="lost-map">지도</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="map" class="overlay" hidden aria-labelledby="map-title">
+    <div class="map-sheet">
+      <header class="map-head">
+        <h2 id="map-title" data-i18n="map.title">밤빛 마을 지도</h2>
+        <div class="map-meta">
+          <span class="coin-chip"><span class="coin-dot" aria-hidden="true"></span><span id="map-coins">0</span></span>
+          <span id="map-rank" class="rank-chip">견습 전기 기사</span>
+          <button type="button" class="icon-btn" id="map-close" aria-label="닫기">✕</button>
+        </div>
+      </header>
+      <div class="map-body">
+        <div class="map-path" id="map-path"></div>
+        <aside class="map-side">
+          <div class="tabs" role="tablist" aria-label="작업실">
+            <button type="button" class="tab active" data-tab="badges" role="tab" aria-selected="true">배지</button>
+            <button type="button" class="tab" data-tab="paper" role="tab" aria-selected="false">전기 신문</button>
+            <button type="button" class="tab" data-tab="shop" role="tab" aria-selected="false">꾸미기</button>
+            <button type="button" class="tab" data-tab="dex" role="tab" aria-selected="false">도감</button>
+          </div>
+          <div class="tab-panel" id="tab-badges" role="tabpanel"></div>
+          <div class="tab-panel" id="tab-paper" role="tabpanel" hidden></div>
+          <div class="tab-panel" id="tab-shop" role="tabpanel" hidden></div>
+          <div class="tab-panel" id="tab-dex" role="tabpanel" hidden></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="help" class="overlay" hidden aria-labelledby="help-title">
+    <div class="help-card">
+      <h2 id="help-title" data-i18n="help.title">이렇게 놀아요</h2>
+      <ol class="help-steps">
+        <li>도판의 단자 두 개를 차례로 탭해 전선을 이어요.</li>
+        <li>스위치를 눌러 회로를 열고 닫아요. 퓨즈가 나가면 갈아 끼워요.</li>
+        <li>시험을 누르면 마을의 불이 켜져요. 어두우면 프로브로 전압을 재요.</li>
+        <li>합선이 나면 빨간 전선을 찾아 끊어요.</li>
+      </ol>
+      <div class="help-settings">
+        <label class="toggle"><input type="checkbox" id="set-sound"> <span>소리</span></label>
+        <label class="toggle"><input type="checkbox" id="set-motion"> <span>움직임 줄이기</span></label>
+        <label class="toggle"><input type="checkbox" id="set-lang"> <span>English</span></label>
+      </div>
+      <p class="help-safety" id="help-safety">실제 전기는 위험해요. 이 게임의 회로는 안전한 가상 회로예요. 집에서는 어른과 함께 전기를 다뤄요.</p>
+      <div class="help-actions">
+        <button type="button" class="line-btn" id="help-reset">저장 지우기</button>
+        <button type="button" class="line-btn" id="help-updates">업데이트 내역</button>
+        <button type="button" class="big-btn" id="help-close">알겠어요</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="updates" class="overlay" hidden aria-labelledby="updates-title">
+    <div class="help-card updates-card">
+      <h2 id="updates-title" data-i18n="updates.title">업데이트 내역</h2>
+      <div class="update-list">
+        <article class="update-entry">
+          <h3>2026-12-12</h3>
+          <ul>
+            <li data-i18n="updates.design">전기가 흐르는 마을 설계 문서를 쓰고, 밤빛 마을과 18블록 계획을 세웠어요.</li>
+            <li data-i18n="updates.build1">6구역 18블록을 실제로 플레이할 수 있게 만들었어요. 전선 잇기, 시험, 합선, 퓨즈, 전압, 태양광이 들어 있어요.</li>
+            <li data-i18n="updates.build2">별 3개, 코인, 배지 13종, 전기 신문, 지도, 작업실, 꾸미기, 영어 전환을 넣었어요.</li>
+            <li data-i18n="updates.build3">첫 집의 불부터 폭풍의 밤까지 브라우저에서 바로 플레이할 수 있어요.</li>
+            <li data-i18n="updates.playtest1">플레이 테스트에서 스위치 우회와 되돌리기 예산을 고쳤어요.</li>
+            <li data-i18n="updates.playtest2">합선 전선 탭과 폭풍 연출도 고쳤어요.</li>
+            <li data-i18n="updates.playtest3">태블릿 여백, 달 위치, 드래그 연결도 고쳤어요.</li>
+          </ul>
+        </article>
+      </div>
+      <div class="help-actions">
+        <button type="button" class="big-btn" id="updates-close" data-i18n="updates.close">닫기</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="ga-kernel.js"></script>
+  <script src="rules.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/campaign.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/board.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

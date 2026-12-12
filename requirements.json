@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "frozen": true,
+  "userWords": "구현계획을 md문서로 작성하고 구현해줘.\n\n[design brief]\n다음으로 추천하는 게임 제작 아이디어의 설계 문서를 md파일로 작성해줘. 사용자(학생)의 입장에서 '게임'이라고 느낄 수 있는 요소가 많았으면 좋겠어. 평소에 하는 게임, 평소에 볼 수 있는 게임과 비슷했으면 좋겠어. 설계문서를 작성해줘.\n\n[design choices]\n태블릿(가로·세로) + 데스크톱 브라우저 · ko-KR 우선, en UI 전환 · 6구역 × 3블록 = 18레벨 · 별 3개 · 폭풍의 밤 보스 · 손그림 밤 마을",
+  "requirements": [
+    {
+      "id": "R1",
+      "source": "user",
+      "quote": "'게임'이라고 느낄 수 있는 요소가 많았으면 좋겠어",
+      "text": "The game has a real block loop: light a house, earn stars and coins, open a newspaper result, and move to the next block.",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R2",
+      "source": "user",
+      "quote": "평소에 하는 게임, 평소에 볼 수 있는 게임과 비슷했으면 좋겠어",
+      "assumed": false,
+      "text": "The opening block can be completed by closing the one missing link: n0→n2, then Test.",
+      "check": {
+        "kind": "state",
+        "seed": 1,
+        "script": [
+          "select-n0",
+          "select-n2",
+          "test"
+        ],
+        "expect": "st === \"won\""
+      }
+    },
+    {
+      "id": "R3",
+      "source": "domain",
+      "text": "Two bulbs in parallel both light at full brightness, while the series wiring leaves both dim.",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R4",
+      "source": "domain",
+      "text": "A live short blows the fuse and denies the win until the player cuts it and replaces the fuse.",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R5",
+      "source": "domain",
+      "text": "A 6V bulb runs on two series batteries, while a 3V bulb on the same 6V rail is over-voltage and goes dark.",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R6",
+      "source": "user",
+      "quote": "태블릿(가로·세로) + 데스크톱 브라우저",
+      "assumed": true,
+      "text": "The layout fits desktop 1280×800 and a 390×844 portrait screen without clipped text or controls.",
+      "check": {
+        "kind": "visual"
+      }
+    },
+    {
+      "id": "R7",
+      "source": "user",
+      "quote": "ko-KR 우선, en UI 전환",
+      "assumed": true,
+      "text": "All player-facing copy ships in Korean and English, and switching language keeps the run in place.",
+      "check": {
+        "kind": "visual"
+      }
+    },
+    {
+      "id": "R8",
+      "source": "user",
+      "quote": "6구역 × 3블록 = 18레벨",
+      "assumed": true,
+      "text": "The campaign exposes six districts with three playable blocks each, plus the storm finale.",
+      "check": {
+        "kind": "play"
+      }
+    }
+  ],
+  "ruleSources": [
+    {
+      "id": "kr-2022-science",
+      "publisher": "교육부 / 국가교육과정정보센터",
+      "date": "2022-12-22",
+      "url": "https://ncic.re.kr/inv/org/download.do?orgType=ogi4&seq=10004171&year=2022",
+      "scope": "public",
+      "summary": "2022 개정 과학과 교육과정. [6과15-01] 전지·전구·전선으로 불이 켜지는 회로, [6과15-02] 전지 한 개와 두 개 직렬연결의 비교, [6과15-04] 전기의 효율적·안전한 사용. [9과14-02] 도체와 부도체, [9과14-03] 직렬·병렬 연결의 특징."
+    },
+    {
+      "id": "openstax-college-physics-2e",
+      "publisher": "OpenStax",
+      "version": "College Physics 2e",
+      "url": "https://openstax.org/books/college-physics-2e/pages/21-1-resistors-in-series-and-parallel",
+      "scope": "public",
+      "summary": "Series and parallel resistor behaviour, internal resistance and terminal voltage, and the power a resistor dissipates. Used for the ideal-source and brightness approximations in the game model."
+    }
+  ]
+}

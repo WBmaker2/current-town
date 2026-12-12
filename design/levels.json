@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "sessionMinutes": 60,
+  "turnPressure": {
+    "turnPath": ["turn"],
+    "pressurePath": ["pressure"],
+    "checkpoints": [
+      { "turn": 0, "intendedDifficulty": 1 },
+      { "turn": 8, "intendedDifficulty": 2 },
+      { "turn": 16, "intendedDifficulty": 3 },
+      { "turn": 24, "intendedDifficulty": 4 },
+      { "turn": 32, "intendedDifficulty": 5 }
+    ]
+  },
+  "beats": [
+    { "id": "d1-b1", "kind": "teach", "intendedDifficulty": 1, "rules": ["K1"], "newConcepts": ["Tap two terminals to wire a loop", "Test the circuit"], "goal": "Light the first house on the lane.", "minutes": 2 },
+    { "id": "d1-b2", "kind": "practise", "intendedDifficulty": 1, "rules": ["K1", "K5"], "newConcepts": ["One switch, two branches"], "goal": "Light both houses on the lane.", "minutes": 3 },
+    { "id": "d1-b3", "kind": "practise", "intendedDifficulty": 2, "rules": ["K1", "K5"], "newConcepts": ["A switch for each branch"], "goal": "Light the house and the street lamp with their own switches.", "minutes": 3 },
+    { "id": "d2-b1", "kind": "teach", "intendedDifficulty": 2, "rules": ["K1", "K2"], "newConcepts": ["Series dims, parallel holds"], "goal": "Make the bakery and the house shine together.", "minutes": 3 },
+    { "id": "d2-b2", "kind": "practise", "intendedDifficulty": 2, "rules": ["K1", "K2", "K5"], "newConcepts": ["Split after the switch"], "goal": "Light the oven and the street lamp together.", "minutes": 3 },
+    { "id": "d2-b3", "kind": "practise", "intendedDifficulty": 3, "rules": ["K1", "K2"], "newConcepts": ["More loads, same voltage"], "goal": "Light three houses and look for a fourth.", "minutes": 4 },
+    { "id": "d3-b1", "kind": "teach", "intendedDifficulty": 2, "rules": ["K1", "K3"], "newConcepts": ["Copper bridges a gap"], "goal": "Repair the school lab's broken wire.", "minutes": 3 },
+    { "id": "d3-b2", "kind": "practise", "intendedDifficulty": 3, "rules": ["K1", "K3"], "newConcepts": ["Rubber blocks current"], "goal": "Light the house and the lamp without using the rubber piece.", "minutes": 3 },
+    { "id": "d3-b3", "kind": "practise", "intendedDifficulty": 3, "rules": ["K1", "K3", "K5"], "newConcepts": ["Two repairs at once"], "goal": "Light the yard lamps and the lab.", "minutes": 4 },
+    { "id": "d4-b1", "kind": "teach", "intendedDifficulty": 3, "rules": ["K1", "K4"], "newConcepts": ["Find and cut a short"], "goal": "Light the market fridge without blowing the fuse again.", "minutes": 3 },
+    { "id": "d4-b2", "kind": "practise", "intendedDifficulty": 3, "rules": ["K1", "K4", "K5"], "newConcepts": ["Replace a fuse", "A switch can isolate a branch"], "goal": "Light both market lamps safely.", "minutes": 4 },
+    { "id": "d4-b3", "kind": "practise", "intendedDifficulty": 3, "rules": ["K1", "K4", "K5"], "newConcepts": ["Protect the fridge and the lamp"], "goal": "Light the market fridge and two lamps.", "minutes": 4 },
+    { "id": "d5-b1", "kind": "teach", "intendedDifficulty": 4, "rules": ["K1", "K6", "K7"], "newConcepts": ["A weak source dims every load"], "goal": "Choose three of four houses to light.", "minutes": 4 },
+    { "id": "d5-b2", "kind": "practise", "intendedDifficulty": 4, "rules": ["K1", "K6"], "newConcepts": ["Series batteries", "Tap 3V from the midpoint"], "goal": "Light the 6V lighthouse and the 3V keeper's house.", "minutes": 4 },
+    { "id": "d5-b3", "kind": "practise", "intendedDifficulty": 4, "rules": ["K1", "K6", "K7"], "newConcepts": ["Add a solar source in parallel"], "goal": "Use the solar panel to light three houses and reach for a fourth.", "minutes": 5 },
+    { "id": "d6-b1", "kind": "practise", "intendedDifficulty": 4, "rules": ["K1", "K2", "K4", "K5"], "newConcepts": ["Fuse, switch and three branches"], "goal": "Light the three lamps at the festival gate.", "minutes": 5 },
+    { "id": "d6-b2", "kind": "test", "intendedDifficulty": 5, "rules": ["K1", "K4", "K6"], "newConcepts": ["Six volts and three volts together"], "goal": "Light the lighthouse and both houses.", "minutes": 5 },
+    { "id": "storm-repair", "kind": "climax", "intendedDifficulty": 5, "rules": ["K1", "K4"], "newConcepts": [], "goal": "Replace the storm-blown fuse and cut the short.", "minutes": 3 },
+    { "id": "storm-power", "kind": "climax", "intendedDifficulty": 5, "rules": ["K1", "K6"], "newConcepts": [], "goal": "Split six volts for the great bulb and three volts for the houses.", "minutes": 3 },
+    { "id": "storm-finale", "kind": "climax", "intendedDifficulty": 5, "rules": ["K1", "K2", "K4", "K6"], "newConcepts": [], "goal": "Repair the gust-broken feed and light every house.", "minutes": 3 },
+    { "id": "finale", "kind": "rest", "intendedDifficulty": 1, "rules": ["K1"], "newConcepts": [], "goal": "The festival lights come on and the town celebrates.", "minutes": 2 }
+  ]
+}

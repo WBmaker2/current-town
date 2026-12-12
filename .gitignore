@@ -1,0 +1,8 @@
+.DS_Store
+node_modules/
+__pycache__/
+*.pyc
+*.log
+qa/shots/
+qa/subsets/
+qa/verification.json

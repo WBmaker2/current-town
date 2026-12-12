@@ -11,6 +11,12 @@
   const townSvg = document.getElementById('town');
   const boardSvg = document.getElementById('board');
   const app = document.getElementById('app');
+  const townPanel = document.getElementById('town-panel');
+  if (townPanel && window.ResizeObserver) {
+    new ResizeObserver(() => window.GAArt.fit(townSvg)).observe(townPanel);
+  } else if (townPanel) {
+    window.addEventListener('resize', () => window.GAArt.fit(townSvg), { passive: true });
+  }
 
   const requestedLevel = params.get('level');
   let currentLevelId = requestedLevel || campaign.save.currentLevel || rules.defaults.defaultLevel;

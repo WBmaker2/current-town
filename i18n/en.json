@@ -104,6 +104,7 @@
   "updates.playtest1": "Playtesting fixed switch bypass and undo budgets.",
   "updates.playtest2": "It also fixed short-cable taps and the storm beat.",
   "updates.playtest3": "Tablet spacing, the moon and drag wiring are fixed too.",
+  "updates.narrow": "On narrow or tall screens the town widens its view so the moon, houses and hero stay in frame.",
   "updates.build3": "The first house to the stormy night is playable in the browser.",
   "help.title": "How to play",
   "help.step1": "Tap two terminals on the board to lay a wire.",

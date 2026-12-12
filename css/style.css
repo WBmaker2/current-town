@@ -588,7 +588,7 @@ body.overlay-open #app { filter: saturate(.9); }
   .district-head p { display: none; }
 }
 
-@media (max-width: 860px), (orientation: portrait) and (max-width: 900px) {
+@media (max-width: 860px), (orientation: portrait) {
   :root { --hud-h: 58px; --footer-h: 50px; }
   #stage {
     grid-template-columns: minmax(0, 1fr);

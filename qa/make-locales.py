@@ -307,6 +307,7 @@ def build(lang):
     T['updates.playtest1'] = '플레이 테스트에서 스위치 우회와 되돌리기 예산을 고쳤어요.' if lang == 'ko' else 'Playtesting fixed switch bypass and undo budgets.'
     T['updates.playtest2'] = '합선 전선 탭과 폭풍 연출도 고쳤어요.' if lang == 'ko' else 'It also fixed short-cable taps and the storm beat.'
     T['updates.playtest3'] = '태블릿 여백, 달 위치, 드래그 연결도 고쳤어요.' if lang == 'ko' else 'Tablet spacing, the moon and drag wiring are fixed too.'
+    T['updates.narrow'] = '화면이 좁거나 세로로 길 때도 마을의 달·집·영웅이 잘리지 않게 넓은 시야로 보여 줘요.' if lang == 'ko' else 'On narrow or tall screens the town widens its view so the moon, houses and hero stay in frame.'
     T['updates.build3'] = '첫 집의 불부터 폭풍의 밤까지 브라우저에서 바로 플레이할 수 있어요.' if lang == 'ko' else 'The first house to the stormy night is playable in the browser.'
     T['help.title'] = '이렇게 놀아요' if lang == 'ko' else 'How to play'
     T['help.step1'] = '도판의 단자 두 개를 차례로 탭해 전선을 이어요.' if lang == 'ko' else 'Tap two terminals on the board to lay a wire.'

@@ -110,40 +110,51 @@ window.GAArt = (function () {
       `<rect x="4" y="-11" width="5" height="6" fill="#0b1022" opacity=".6"/></g>`;
   }
 
+  function fit(svg) {
+    if (!svg) return;
+    const panel = svg.parentElement;
+    const w = panel ? panel.clientWidth : 0;
+    const h = panel ? panel.clientHeight : 0;
+    if (!w || !h) return;
+    const wide = w / h > 1.4;
+    svg.setAttribute('viewBox', wide ? '-200 0 1000 640' : '0 0 600 640');
+    svg.setAttribute('preserveAspectRatio', 'xMidYMax slice');
+  }
+
   function build(svg, level) {
     const p = PALETTES[level.d] || PALETTES[1];
     const rand = hash(level.d * 97 + level.b * 13 + 7);
-    const stars = Array.from({ length: 44 }, () => {
-      const x = Math.round(rand() * 620 + 10);
+    const stars = Array.from({ length: 72 }, () => {
+      const x = Math.round(rand() * 980 - 190);
       const y = Math.round(rand() * 350 + 14);
       const r = (rand() * 1.5 + 0.45).toFixed(2);
       const delay = (rand() * 5).toFixed(2);
       return `<circle cx="${x}" cy="${y}" r="${r}" class="star" style="animation-delay:${delay}s"/>`;
     }).join('');
 
-    const clouds = Array.from({ length: 4 }, (_, i) => {
-      const x = 20 + i * 150 + Math.round(rand() * 30);
+    const clouds = Array.from({ length: 6 }, (_, i) => {
+      const x = -180 + i * 170 + Math.round(rand() * 30);
       const y = 70 + (i % 2) * 44;
       const w = 92 + (i % 3) * 22;
       return `<g class="cloud" style="animation-duration:${46 + i * 11}s;animation-delay:${-i * 8}s">` +
         `<path d="M${x} ${y}q10-20 30-13q8-18 28-9q20-4 22 13q18 4 9 18h-${w}z" fill="#e9dfc6" opacity=".11"/></g>`;
     }).join('');
 
-    const farHouses = [40, 140, 250, 500, 560].map((x, i) =>
+    const farHouses = [-160, -80, 40, 140, 250, 500, 560, 700, 760].map((x, i) =>
       silhouetteHouse(x, 505 + (i % 2) * 6, 0.55 + (i % 3) * 0.1, p.hill2)).join('');
     const houses = (level.town && level.town.houses || []).map((h) => houseSVG(h, (level.goal || []).includes(h.id))).join('');
 
     const sea = p.sea
-      ? `<path d="M0 478h640v70H0z" fill="#12203a"/>` +
-        `<g class="waves">` + Array.from({ length: 13 }, (_, i) =>
-          `<path d="M${6 + i * 52} ${498 + (i % 3) * 12}q11-5 22 0" stroke="#4a6d8c" stroke-width="1.6" fill="none" opacity=".45"/>`).join('') + `</g>` : '';
+      ? `<path d="M-200 478h1000v70H-200z" fill="#12203a"/>` +
+        `<g class="waves">` + Array.from({ length: 20 }, (_, i) =>
+          `<path d="M${-214 + i * 52} ${498 + (i % 3) * 12}q11-5 22 0" stroke="#4a6d8c" stroke-width="1.6" fill="none" opacity=".45"/>`).join('') + `</g>` : '';
 
     const festival = level.id === 'd6b3'
       ? `<g class="crowd" opacity=".65"><path d="M250 626c0-9 5-15 11-15s11 6 11 15zM292 630c0-8 4-13 9-13s9 5 9 13zM500 630c0-9 5-14 10-14s10 5 10 14zM336 632c0-7 4-12 8-12s8 5 8 12z" fill="#070d1a"/></g>` : '';
 
     const rain = (level.d === 6)
-      ? `<g class="rain">` + Array.from({ length: 48 }, (_, i) => {
-        const x = (i * 41) % 640;
+      ? `<g class="rain">` + Array.from({ length: 72 }, (_, i) => {
+        const x = -190 + ((i * 41) % 980);
         const y = (i * 57) % 480;
         return `<path d="M${x} ${y}l-4 12" stroke="#9fb4d6" stroke-width="1" opacity=".35"/>`;
       }).join('') + `</g>` : '';
@@ -170,15 +181,15 @@ window.GAArt = (function () {
         <filter id="soft"><feGaussianBlur stdDeviation="1.4"/></filter>
         <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2"/><feColorMatrix type="matrix" values="0 0 0 0 0.9 0 0 0 0 0.86 0 0 0 0 0.76 0 0 0 .22 0"/></filter>
       </defs>
-      <rect width="640" height="640" fill="url(#sky)"/>
+      <rect x="-200" y="0" width="1000" height="640" fill="url(#sky)"/>
       <g class="stars">${stars}</g>
       <circle class="moon-glow" cx="470" cy="390" r="66" fill="url(#moonGlow)"/>
       <circle cx="470" cy="390" r="34" fill="#f7e7b8"/>
       <circle cx="459" cy="381" r="6" fill="#e6d29d" opacity=".5"/><circle cx="482" cy="401" r="8" fill="#e6d29d" opacity=".38"/><circle cx="476" cy="375" r="3.4" fill="#e6d29d" opacity=".5"/>
       ${clouds}
-      <path d="M0 472q110-40 210-14t200-10 230 6v186H0z" fill="${p.hill}"/>
+      <path d="M-200 486 Q-100 508 0 472 q110-40 210-14 t200-10 230 6 Q720 480 800 486 L800 640 L-200 640 Z" fill="${p.hill}"/>
       ${sea}
-      <path d="M0 508q120-26 232-4t210-8 198 4v140H0z" fill="${p.hill2}"/>
+      <path d="M-200 520 Q-100 530 0 508 q120-26 232-4 t210-8 198 4 Q720 527 800 512 L800 640 L-200 640 Z" fill="${p.hill2}"/>
       ${farHouses}
       ${tree(26, 612, 1.25, p.hill2)}
       ${tree(566, 608, 1.05, p.hill2)}
@@ -207,8 +218,9 @@ window.GAArt = (function () {
         <circle r="2.8" fill="#ffe28a" filter="url(#glow)"/>
         <path d="M-2-2q-6-6-2-8 4-2 4 5M2-2q6-6 2-8-4-2-4 5" fill="#fff6d8" opacity=".55"/>
       </g>
-      <rect width="640" height="640" filter="url(#grain)" opacity=".45" style="mix-blend-mode:soft-light"/>
+      <rect x="-200" y="0" width="1000" height="640" filter="url(#grain)" opacity=".45" style="mix-blend-mode:soft-light"/>
     `;
+    fit(svg);
     return new Town(svg, level);
   }
 
@@ -339,5 +351,5 @@ window.GAArt = (function () {
     this.svg.classList.add('flash-' + kind);
   };
 
-  return { build, PALETTES };
+  return { build, fit, PALETTES };
 })();
